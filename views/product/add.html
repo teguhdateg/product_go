@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Learn Go Web</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <!-- navbar -->
+     <nav class="navbar navbar-expand-lg bg-dark">
+  <div class="container">
+    <a class="navbar-brand text-light" href="#">Go Product</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active text-light" aria-current="page" href="/products">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active text-light" href="/products">Products</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+     <!-- end navbar -->
+
+     <div class="container mt-3">
+      <div class="row d-flex justify-content-center">
+        <div class="col-4">
+          <h2>Product Create</h2>
+        <hr>
+        <form action="/products/add" method="post">
+            <div class="mb-3">
+                <label class="form-label">Product Name</label>
+                <input type="text" class="form-control" name="name" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" name="category_id">
+                    {{range .categories}}
+                    <option value="{{.Id}}">{{.Name}}</option>
+                    {{end}}
+                </select>
+                </div>
+                <div class="mb-3">
+                <label class="form-label">Stock</label>
+                <input type="text" class="form-control" name="stock" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                <label class="form-label">Deskripsi</label>
+                <textarea class="form-control" name="description" rows="3" placeholder="Description"></textarea>
+                <div class="float-end mt-2">
+
+                    <a href="/products" class="btn btn-danger btn-sm">Back</a>
+                    <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                </div>
+            </div>
+        </form>
+        </div>
+      </div>
+     </div>
+  </body>
+</html>
